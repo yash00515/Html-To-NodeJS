@@ -1,0 +1,44 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Admin</title>
+</head>
+<style>
+    body{
+        text-align: center;
+        background-color: forestgreen;
+        color: aqua;
+    }
+    table{
+        text-align: center;
+    }
+</style>
+<body>
+
+    <h1>Admin Panel</h1>
+
+    <form action="/admin/create" method="POST">
+        <input type="text" name="adminName" placeholder="Admin Name" required>
+        <input type="text" name="role" placeholder="Role" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>All Admins</h2>
+    <table border="1"   cellpadding="8">
+        <tr>
+            <th>Admin Name</th><th>Role</th>
+        </tr>
+
+        <% admins.forEach(a => { %>
+        <tr>
+            <td><%= a.adminName %></td>
+            <td><%= a.role %></td>
+        </tr>
+        <% }) %>
+    </table>
+
+    <br>
+    <a href="/">Home</a>
+
+</body>
+</html>

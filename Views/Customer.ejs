@@ -1,0 +1,36 @@
+ <!DOCTYPE html>
+<html>
+<head>
+    <title>Customer</title>
+</head>
+<body>
+
+    <h1>Customer Management</h1>
+
+    <form action="/customer/create" method="POST">
+        <input type="text" name="name" placeholder="Name" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="text" name="phone" placeholder="Phone" required>
+        <button type="submit">Add</button>
+    </form>
+
+    <h2>All Customers</h2>
+    <table border="1" cellpadding="8">
+        <tr>
+            <th>Name</th><th>Email</th><th>Phone</th>
+        </tr>
+
+        <% customers.forEach(c => { %>
+        <tr>
+            <td><%= c.name %></td>
+            <td><%= c.email %></td>
+            <td><%= c.phone %></td>
+        </tr>
+        <% }) %>
+    </table>
+
+    <br>
+    <a href="/">Home</a>
+
+</body>
+</html>
